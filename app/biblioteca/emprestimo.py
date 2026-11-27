@@ -13,4 +13,14 @@ def calcular_multa_atraso(dias_atraso: int, perfil_leitor: str = "aluno") -> flo
     else:
         multa = (dias_atraso * VALOR_DIARIA_GRAVE) + TAXA_FIXA_GRAVE
 
+    perfil = perfil_leitor.strip().lower()
+
+    if perfil == "professor":
+        multa = multa * 0.50
+    elif perfil == "funcionario":
+        multa = multa * 0.80
+
+    if multa > 60.0:
+        multa = 60.0
+
     return round(multa, 2)
